@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>moldedmess - Handcrafted with love</title>
+  <style>
+    /* ---------- Reset & Basic Styles ---------- */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
+    body { background-color: #fff8f0; color: #4b3621; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; }
+
+    /* ---------- Header & Navigation ---------- */
+    header { background-color: #fff8f0; padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0d6c0; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.8rem; font-weight: bold; }
+    .logo small { display: block; font-size: 0.6rem; font-weight: normal; margin-top: 2px; }
+    nav a { margin-left: 20px; font-weight: bold; }
+    nav a:hover { color: #a36e41; }
+
+    /* ---------- Pages ---------- */
+    section { padding: 40px 10%; }
+    h1, h2, h3 { margin-bottom: 20px; }
+    p { margin-bottom: 15px; }
+
+    /* ---------- Home Page ---------- */
+    .hero { text-align: center; padding: 60px 20px; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.2rem; color: #7a5c42; }
+
+    /* ---------- Shop Grid ---------- */
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .product { background: #fdf6ed; padding: 15px; border: 1px solid #e0d6c0; border-radius: 10px; text-align: center; }
+    .product img { height: 150px; object-fit: cover; border-radius: 8px; }
+    .product h3 { margin: 10px 0; font-size: 1.1rem; }
+    .product p { margin: 5px 0; }
+    .product button { margin: 5px; padding: 5px 10px; border: none; background: #a36e41; color: #fff; border-radius: 5px; }
+
+    /* ---------- Cart & Wishlist ---------- */
+    .cart-items, .wishlist-items { margin-top: 20px; }
+    .item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e0d6c0; }
+    .item button { padding: 2px 6px; font-size: 0.8rem; }
+
+    /* ---------- Contact Form ---------- */
+    form { display: flex; flex-direction: column; max-width: 500px; margin-top: 20px; }
+    form input, form textarea { margin-bottom: 15px; padding: 10px; border: 1px solid #e0d6c0; border-radius: 5px; }
+    form button { width: 150px; padding: 10px; background: #a36e41; color: #fff; border: none; border-radius: 5px; }
+
+    /* ---------- Footer ---------- */
+    footer { background: #f4e9dd; padding: 20px 10%; text-align: center; margin-top: 40px; font-size: 0.9rem; color: #7a5c42; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      moldedmess
+      <small>handcrafted with love</small>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#shop">Shop</a>
+      <a href="#cart">Cart</a>
+      <a href="#wishlist">Wishlist</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="hero">
+    <h1>Welcome to moldedmess</h1>
+    <p>Handmade with love — keychains, charms, beaded pieces, and more!</p>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Welcome to our tiny space for handmade things—shaped slow, sent with love.</p>
+    <p>We make keychains, charms, beaded pieces, and a few other things our hands feel like making. Each piece is made by hand, just for you.</p>
+    <p>Looking for something custom? We'd love to create it for you—just send a DM anytime.</p>
+    <p>- moldedmess</p>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop">
+    <h2>Shop</h2>
+    <div class="products">
+      <!-- Placeholder Products -->
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Product 1">
+        <h3>Handmade Keychain</h3>
+        <p>₹150</p>
+        <button onclick="addToCart('Handmade Keychain',150)">Add to Cart</button>
+        <button onclick="addToWishlist('Handmade Keychain',150)">Add to Wishlist</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Product 2">
+        <h3>Beaded Bracelet</h3>
+        <p>₹200</p>
+        <button onclick="addToCart('Beaded Bracelet',200)">Add to Cart</button>
+        <button onclick="addToWishlist('Beaded Bracelet',200)">Add to Wishlist</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Product 3">
+        <h3>Clay Charm</h3>
+        <p>₹120</p>
+        <button onclick="addToCart('Clay Charm',120)">Add to Cart</button>
+        <button onclick="addToWishlist('Clay Charm',120)">Add to Wishlist</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Product 4">
+        <h3>Custom Piece</h3>
+        <p>₹250</p>
+        <button onclick="addToCart('Custom Piece',250)">Add to Cart</button>
+        <button onclick="addToWishlist('Custom Piece',250)">Add to Wishlist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart -->
+  <section id="cart">
+    <h2>Your Cart</h2>
+    <div class="cart-items"></div>
+    <p>Total: ₹<span id="cart-total">0</span></p>
+    <button onclick="placeOrder()">Place Order</button>
+  </section>
+
+  <!-- Wishlist -->
+  <section id="wishlist">
+    <h2>Your Wishlist</h2>
+    <div class="wishlist-items"></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: <a href="mailto:hidarasheedvt@gmail.com">hidarasheedvt@gmail.com</a></p>
+    <form onsubmit="sendContact(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 moldedmess | Handcrafted with love
+  </footer>
+
+  <script>
+    // ---------- Cart & Wishlist ----------
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+    function addToCart(name, price){
+      cart.push({name, price, qty:1});
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(name + ' added to cart!');
+      renderCart();
+    }
+
+    function addToWishlist(name, price){
+      wishlist.push({name, price});
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      alert(name + ' added to wishlist!');
+      renderWishlist();
+    }
+
+    function renderCart(){
+      const cartItems = document.querySelector('.cart-items');
+      cartItems.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        cartItems.innerHTML += `<div class="item">
+          <span>${item.name} x ${item.qty}</span>
+          <span>₹${item.price*item.qty}</span>
+          <button onclick="removeCart(${index})">Remove</button>
+        </div>`;
+      });
+      document.getElementById('cart-total').textContent = total;
+    }
+
+    function renderWishlist(){
+      const wishlistItems = document.querySelector('.wishlist-items');
+      wishlistItems.innerHTML = '';
+      wishlist.forEach((item, index) => {
+        wishlistItems.innerHTML += `<div class="item">
+          <span>${item.name}</span>
+          <span>₹${item.price}</span>
+          <button onclick="removeWishlist(${index})">Remove</button>
+        </div>`;
+      });
+    }
+
+    function removeCart(index){
+      cart.splice(index,1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeWishlist(index){
+      wishlist.splice(index,1);
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      renderWishlist();
+    }
+
+    function placeOrder(){
+      if(cart.length === 0){ alert('Cart is empty!'); return; }
+      let orderDetails = 'New Order:\n';
+      cart.forEach(item => { orderDetails += `${item.name} x ${item.qty} - ₹${item.price*item.qty}\n`; });
+      orderDetails += `Total: ₹${cart.reduce((a,b)=>a+b.price*b.qty,0)}\n\nPlease contact via email to process payment.`;
+      alert(orderDetails + '\n\nSend to your email manually or integrate email service.');
+      cart = [];
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    // ---------- Contact Form ----------
+    function sendContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      alert(`Message sent!\nName: ${name}\nEmail: ${email}\nMessage: ${message}\n\nIt will be sent to hidarasheedvt@gmail.com`);
+      // Optional: integrate email service like EmailJS for real sending
+      e.target.reset();
+    }
+
+    // ---------- Initialize ----------
+    renderCart();
+    renderWishlist();
+  </script>
+</body>
+</html>
